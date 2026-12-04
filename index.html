@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Heartbreak Index</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>The Heartbreak Index</h1>
+      <p class="dek">
+        The NFL's most painful losses: games a team was almost sure to win, and then didn't.
+      </p>
+    </header>
+
+    <!-- Filters. app.js fills in the dropdown options from the data. -->
+    <section class="controls" aria-label="Filters">
+      <label>Team
+        <select id="team-select"></select>
+      </label>
+      <label>Season
+        <select id="season-select"></select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="playoffs-only"> Playoffs only
+      </label>
+    </section>
+
+    <!-- Chart 1: every loss as a dot -->
+    <section>
+      <h2>The Heartbreak map</h2>
+      <p class="note" id="map-note">
+        Every loss is a dot. Farther right means the losing team was more sure it would win;
+        higher means that moment came later in the game. Hover for details, click to open the game.
+      </p>
+      <p class="note">
+        The row of dots along "OT" is teams that came back to tie: their best moment was the
+        start of overtime. The clump at the bottom left is underdogs who never did better than
+        their pregame odds.
+      </p>
+      <div id="map"></div>
+    </section>
+
+    <!-- Chart 2: one game, full size -->
+    <section id="spotlight-section">
+      <h2>Game spotlight</h2>
+      <div id="spotlight"></div>
+    </section>
+
+    <!-- Chart 3: every team's logo, by how much heartbreak it has suffered -->
+    <section>
+      <h2>How cursed is your team?</h2>
+      <p class="note">
+        Across: big leads blown (losses after reaching a 90%+ chance to win). Up: big comebacks
+        (wins after their chance fell to 10% or less). Dashed lines mark the league average.
+        Teams in the bottom right blow leads but rarely return the favor. Click a logo to see
+        that team's heartbreaks.
+      </p>
+      <div id="team-chart"></div>
+    </section>
+
+    <!-- Chart 4: every team, every season -->
+    <section>
+      <h2>Most cursed, season by season</h2>
+      <p class="note">
+        Each square is one team's season: big leads blown minus big comebacks. Red means more
+        blown leads, blue means more comebacks. Teams are sorted by their total, most cursed
+        at the top. Click a square to see that team's season. The current season is still in progress.
+      </p>
+      <div id="heatmap"></div>
+    </section>
+
+    <!-- The ranked list of individual games -->
+    <section>
+      <h2 id="list-title">Most heartbreaking losses</h2>
+      <p class="note">
+        Each line shows the losing team's chance to win over the course of the game.
+        The dot marks their best moment; the X marks the play that hurt most.
+      </p>
+      <ol id="game-list"></ol>
+    </section>
+
+    <footer>
+      <h2>How this works</h2>
+      <p>
+        For every game since 2010 that didn't end in a tie, we take the losing team's
+        highest pre-play win probability from the
+        <a href="https://www.nflfastr.com/">nflfastR</a> model, using the version that
+        accounts for the pregame point spread. The "turning point" is the single play
+        after that peak that cut the loser's chances the most.
+      </p>
+      <p>
+        The model's numbers are only used on real plays from scrimmage. On extra points,
+        kickoffs and timeouts they can be misleading (a team's chances going <em>up</em> right
+        after the other team scores), so those moments carry over the number from the last
+        real play. When a touchdown and a recovered onside kick happen back to back, the
+        drop is credited to the onside kick.
+      </p>
+      <p id="data-note">Data: nflverse, via the nflreadr R package.</p>
+      <p>Built by Josh Cohn.</p>
+    </footer>
+  </main>
+
+  <div id="tooltip" role="tooltip" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

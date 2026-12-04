@@ -1,0 +1,159 @@
+/* ---------- Colors and basics ---------- */
+:root {
+  --bg: #faf8f5;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f5f66;
+  --line: #e4e0da;
+  --accent: #b3261e;        /* heartbreak red: the one color that carries meaning */
+  --accent-soft: #e8b4ae;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+h1 { font-size: 2.2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+h2 { font-size: 1.2rem; margin: 36px 0 4px; }
+.dek { font-size: 1.1rem; color: var(--muted); margin: 0; }
+.note { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+a { color: var(--accent); }
+
+/* ---------- Filters ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: end;
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.controls label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 4px; }
+.controls label.check { flex-direction: row; align-items: center; color: var(--text); font-size: 0.95rem; }
+.controls select { font-size: 0.95rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+
+/* ---------- Team bar chart ---------- */
+#team-chart svg { display: block; width: 100%; height: auto; }
+.bar { fill: var(--accent); cursor: pointer; }
+.bar.dim { fill: var(--accent-soft); }
+.bar-label, .bar-value { font-size: 12px; fill: var(--text); }
+.bar-value { fill: var(--muted); }
+.hit { fill: transparent; cursor: pointer; }
+
+/* ---------- Game cards ---------- */
+#game-list { list-style: none; padding: 0; margin: 0; }
+
+.game {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 4px 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.rank { font-size: 1.4rem; font-weight: 700; color: var(--muted); }
+.matchup { font-weight: 650; font-size: 1.05rem; }
+.meta { color: var(--muted); font-size: 0.85rem; }
+.peak { margin: 6px 0 2px; }
+.peak strong { color: var(--accent); font-size: 1.15rem; }
+.turn { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.turn b { color: var(--text); font-weight: 600; }
+.spark { grid-column: 2; }
+.spark svg { display: block; width: 100%; height: auto; }
+.spark-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.spark-mid { stroke: var(--line); stroke-dasharray: 3 3; }
+.spark-axis { font-size: 10px; fill: var(--muted); }
+.spark-cross { stroke: var(--muted); stroke-width: 1; }
+.empty { color: var(--muted); padding: 20px 0; }
+
+/* ---------- Tooltip ---------- */
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--text);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  max-width: 240px;
+  z-index: 10;
+}
+
+/* ---------- Logos ---------- */
+.logo { width: 22px; height: 22px; object-fit: contain; vertical-align: -5px; margin-right: 6px; }
+.logo-lg { width: 40px; height: 40px; object-fit: contain; }
+
+/* ---------- Heartbreak map ---------- */
+#map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.axis text { font-size: 11px; fill: var(--muted); }
+.axis line, .grid line { stroke: var(--line); }
+.axis path { display: none; }
+.axis-title { font-size: 12px; fill: var(--text); font-weight: 600; }
+.corner { fill: var(--accent); fill-opacity: 0.06; }
+.corner-label { font-size: 11px; fill: var(--accent); font-weight: 600; }
+.dot { fill: #a7a199; fill-opacity: 0.45; }
+.dot.hot { fill: var(--accent); fill-opacity: 0.6; }
+.dot.faded { fill: #cfcac3; fill-opacity: 0.35; }
+.ring { fill: none; stroke: var(--text); stroke-width: 2; pointer-events: none; }
+
+/* ---------- Heat map ---------- */
+#heatmap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#heatmap svg { display: block; }
+#heatmap .bar-label { font-size: 12px; }
+
+/* ---------- Spotlight ---------- */
+#spotlight {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+.spot-head { display: flex; align-items: center; gap: 10px; }
+.spot-head .vs { color: var(--muted); font-size: 0.9rem; }
+.spot-title { font-weight: 700; font-size: 1.15rem; margin-top: 8px; }
+#spotlight svg { display: block; width: 100%; height: auto; overflow: visible; }
+.spot-area { fill: var(--accent); fill-opacity: 0.08; }
+.spot-line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.q-line { stroke: var(--line); }
+.q-label { font-size: 11px; fill: var(--muted); }
+.anno { font-size: 12px; font-weight: 600; fill: var(--text); }
+.legend { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.legend span { margin-right: 14px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+
+button.open-game {
+  margin-top: 8px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent-soft);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+button.open-game:hover { background: #fbeceb; }
+
+footer { margin-top: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.7rem; }
+  .game { grid-template-columns: 28px 1fr; padding: 12px; }
+}
